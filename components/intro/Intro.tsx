@@ -19,7 +19,8 @@ export const PARTICIPANTS = PARTICIPANTS_DATA.count;
 
 const src = (i: number) => `/intro/${INTRO_IMAGES[i]}.jpg`;
 
-export default function Intro() {
+/** about: 첫 화면(/)에서만 넘기는 소개 블록(서버 컴포넌트) — 바닥 정보 위에 붙는다. 공유 화면(/share)은 넘기지 않는다. */
+export default function Intro({ about }: { about?: React.ReactNode } = {}) {
   const [loggedIn, setLoggedIn] = useState(false);
   const layers = useIntroSlideshow();
 
@@ -63,6 +64,8 @@ export default function Intro() {
         </div>
       </section>
       <div className="intro-foot">
+        {/* .intro-foot은 #scr-intro 바로 다음 형제일 때만 보이므로(proto.css) 소개는 그 안 맨 위에 둔다 */}
+        {about}
         <AuthFooterLink />
         <SiteFooter />
       </div>

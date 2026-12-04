@@ -1,3 +1,4 @@
+import HomeAbout from "@/components/intro/HomeAbout";
 import { SEO_DESCRIPTION, SEO_TITLE, SHARE_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import Intro from "@/components/intro/Intro";
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <Intro />;
+  return <Intro about={<HomeAbout />} />;
 }
