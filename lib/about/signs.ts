@@ -6,7 +6,10 @@ import { SITE_URL } from "../seo.ts";
 
 export const SIGNS_URL = `${SITE_URL}/about/signs`;
 export const SIGNS_H1 = "12별자리 — 별자리 친구들 12종";
-export const SIGNS_TITLE = "12별자리 소개 — 기간·원소·수호성과 태양·달·상승궁 읽기 | 쏠 아스트로 하우스";
+// 검색 제목·설명 — owner 2026-12-04(Bing 권고 대응 문구표 v1.1) 문구 그대로. 본문 첫 문단은 SIGNS_DESCRIPTION 그대로.
+export const SIGNS_TITLE = "12별자리 총정리 | 날짜·원소·수호성, 태양·달·상승궁 읽기 - 쏠 아스트로 하우스";
+export const SIGNS_META_DESCRIPTION =
+  "내 별자리 날짜가 헷갈린다면. 양자리부터 물고기자리까지 열두 별자리의 기간·원소·수호성과 키워드, 태양·달·상승궁이 그 별자리에 있을 때 어떻게 읽는지 한 번에 정리했어요.";
 export const SIGNS_DESCRIPTION =
   "양자리부터 물고기자리까지, 열두 별자리의 기간·원소·성질·수호성과 키워드, 그리고 태양·달·상승궁이 그 별자리에 있을 때의 읽기를 모았어요.";
 /** 별자리 날짜는 해마다 하루쯤 달라진다(A1 검수 메모) — 경계 날짜는 테스트가 계산한 값을 따른다고 안내 */

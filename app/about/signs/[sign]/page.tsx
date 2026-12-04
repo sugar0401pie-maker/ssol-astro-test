@@ -1,3 +1,4 @@
+import { SIGN_META } from "@/lib/about/signMeta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ sign: str
   const p = all().find((x) => x.slug === sign);
   if (!p) return {};
   const url = signUrl(p.slug);
-  const title = signTitle(p);
-  const description = signDescription(p);
+  // owner 2026-12-04(Bing 권고 대응 문구표): 검색·공유용 제목·설명은 SIGN_META, 없으면 해석 DB로 만든 예전 문장
+  const title = SIGN_META[p.slug]?.title ?? signTitle(p);
+  const description = SIGN_META[p.slug]?.description ?? signDescription(p);
   return {
     title: { absolute: title },
     description,

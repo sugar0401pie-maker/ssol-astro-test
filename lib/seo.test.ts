@@ -10,7 +10,8 @@ test("개인 결과·결제·로그인은 검색엔진에서 막는다", () => {
   for (const d of ["/results", "/checkout", "/login", "/api/"]) assert.ok((DISALLOW_PATHS as readonly string[]).includes(d));
 });
 
-test("검색 제목은 40자 이내(owner 2026-11-04)", () => {
-  assert.ok(SEO_TITLE.length <= 40, String(SEO_TITLE.length));
+// 2026-11-04엔 40자 이내였지만, owner 2026-12-04 Bing 권고 대응 문구표의 첫 화면 제목(48자)으로 바뀌어 60자 이내로 둔다.
+test("검색 제목은 60자 이내(owner 2026-12-04 문구표)", () => {
+  assert.ok(SEO_TITLE.length <= 60, String(SEO_TITLE.length));
   assert.ok(SEO_DESCRIPTION.length > 0);
 });

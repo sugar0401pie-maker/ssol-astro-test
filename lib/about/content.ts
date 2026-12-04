@@ -17,9 +17,10 @@ export const SOWELLA_URL = "https://app.ssolwellnesshouse.com/chat";
 export const ABOUT_DISCLAIMER =
   "쏠 아스트로 하우스는 예측 도구가 아니며, 쏠 웰니스 하우스의 서비스는 의학적 진단·치료·처방을 제공하지 않으며, 전문 의료·상담을 대신하지 않습니다.";
 
-export const ABOUT_TITLE = "쏠 아스트로 하우스 — 출생차트로 보는 나의 별 리포트 | 쏠 웰니스 하우스";
+// 검색 제목·설명 — owner 2026-12-04(Bing 권고 대응 문구표 v1.1) 문구 그대로. 하위 페이지는 SubPage.metaTitle·metaDescription.
+export const ABOUT_TITLE = "쏠 아스트로 하우스 소개 | 출생차트로 보는 나의 별 리포트";
 export const ABOUT_DESCRIPTION =
-  "생년월일과 출생지로 출생차트를 그리고, 별자리·4원소·나의 유형과 2026년 회고를 무료로 봐요. 7장짜리 별 리포트 중 4장은 1,900원.";
+  "내 별자리, 태양궁만 알고 있었다면. 생년월일과 출생지로 출생차트를 그리고 별자리·4원소·나의 유형과 2026년 회고를 무료로 봐요. 7장짜리 별 리포트 중 4장은 1,900원.";
 export const ABOUT_URL = `${SITE}/about`;
 
 export const ABOUT_H1 = "쏠 아스트로 하우스 — 태어난 날의 하늘로 보는 나";
@@ -152,7 +153,10 @@ export interface SubPage {
   nav: string;
   h1: string;
   title: string;
+  /** 본문 첫 문단·/about 목록·llms.txt에 쓰는 소개 한 줄 */
   description: string;
+  /** 검색 결과·공유 미리보기용 설명(owner 2026-12-04 Bing 권고 대응 문구표) — 본문은 description 그대로 */
+  metaDescription: string;
   groups: FaqGroup[];
 }
 export const SUB_PAGES: SubPage[] = [
@@ -160,16 +164,18 @@ export const SUB_PAGES: SubPage[] = [
     slug: "how-it-works",
     nav: "이용 방법",
     h1: "쏠 아스트로 하우스는 이렇게 이용해요",
-    title: "이용 방법 — 입력 항목·출생 시간·출생차트 계산 | 쏠 아스트로 하우스",
+    title: "출생차트 보는 법 | 출생 시간 몰라도 될까? - 쏠 아스트로 하우스",
     description: "생년월일·출생 시간·출생지와 고민 3문항만 있으면 돼요. 출생 시간을 모를 때의 처리와 출생차트 계산 방법을 알려드려요.",
+    metaDescription: "태어난 시간을 몰라도 출생차트를 볼 수 있을까? 생년월일·출생 시간·출생지와 고민 3문항이면 충분해요. 출생 시간을 모를 때의 처리와 출생차트 계산 방법까지 쉽게 알려 드려요.",
     groups: ["이용 방법"],
   },
   {
     slug: "report",
     nav: "별 리포트 구성",
     h1: "별 리포트 7장 — 무료 3장과 유료 4장",
-    title: "별 리포트 구성과 가격 — 무료 3장·유료 4장 1,900원 | 쏠 아스트로 하우스",
+    title: "별 리포트 구성과 가격 | 무료 3장 + 1,900원 4장 - 쏠 아스트로 하우스",
     description: "출생차트·나의 유형·2026년 회고는 무료, 연말·2027년·5년 흐름과 질문·실천 제안은 1,900원. 쏘웰라로 이어 갈 수 있어요.",
+    metaDescription: "출생차트·나의 유형·2026년 회고는 무료. 연말 흐름·2027년·5년 흐름과 나를 위한 질문·실천 제안은 1,900원이에요. 리포트를 읽고 더 이야기하고 싶다면 쏘웰라 AI로 이어 갈 수 있어요.",
     groups: ["결과와 가격"],
   },
   {
@@ -178,14 +184,16 @@ export const SUB_PAGES: SubPage[] = [
     h1: "쏠 아스트로 하우스가 점성술을 다루는 방법",
     title: "점성술을 다루는 방법과 만든 사람 | 쏠 아스트로 하우스",
     description: "출생차트를 자기 이해와 돌아보기의 도구로 써요. 상담심리 전문가가 웰니스 제안을 검토하고, 힘들 때 도움받을 곳도 안내해요.",
+    metaDescription: "점성술, 맹신도 무시도 말고 나를 돌아보는 도구로. 쏠 아스트로 하우스는 출생차트를 자기 이해에 써요. 상담심리 전문가가 웰니스 제안을 검토하고, 힘들 때 도움받을 곳도 함께 안내해요.",
     groups: ["신뢰와 안전"],
   },
   {
     slug: "privacy-refund",
     nav: "개인정보와 환불",
     h1: "개인정보와 환불 안내",
-    title: "개인정보와 환불 — 출생 정보는 출생차트에만 | 쏠 아스트로 하우스",
+    title: "개인정보와 환불 | 출생 정보는 출생차트에만 써요 - 쏠 아스트로 하우스",
     description: "생년월일·출생 시간·출생지는 출생차트와 리포트를 만드는 데에만 써요. 청약철회와 환불 기준도 안내해요.",
+    metaDescription: "생년월일·출생 시간·출생지는 출생차트와 리포트를 만드는 데에만 써요. 결제 후 청약철회와 환불 기준도 한눈에 안내해요.",
     groups: ["개인정보와 환불"],
   },
 ];

@@ -31,9 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = subPageUrl(p.slug);
   return {
     title: { absolute: p.title },
-    description: p.description,
+    description: p.metaDescription,
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "ko_KR", url, title: p.title, description: p.description },
+    openGraph: { type: "website", locale: "ko_KR", url, title: p.title, description: p.metaDescription },
   };
 }
 

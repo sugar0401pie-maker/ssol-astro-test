@@ -1,3 +1,4 @@
+import { SHARE_IMAGE } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,7 +7,16 @@ import Link from "next/link";
 // 임의로 요약·수정하지 않았다(문의 메일만 owner 지정 contact@ssolwellness.com). 점성술 서비스 고유 내용
 // 출생 정보(점성술 테스트 결과 도출에만 사용)·결제대행사(토스페이먼츠)는 2026-10-08 owner 지시로 추가했다.
 // 어두운 배경 위 흰 긴 글 금지(디자인가이드 2장) → 본문은 크림 상자 위 남색 글자.
-export const metadata: Metadata = { title: "쏠 아스트로 하우스 — 약관 및 정책" };
+// 검색 제목·설명 — owner 2026-12-04(Bing 권고 대응 문구표 v1.1) 문구 그대로. 예전엔 설명이 없어 첫 화면 설명을 물려받았다(중복 설명).
+const LEGAL_TITLE = "약관 및 정책 | 쏠 아스트로 하우스";
+const LEGAL_DESCRIPTION =
+  "쏠 아스트로 하우스(쏠 웰니스 하우스)의 이용약관·개인정보처리방침·환불정책이에요. 생년월일·출생 시간·출생지는 출생차트와 리포트를 만드는 데에만 쓰고, 의료적 진단이나 심리 치료를 대신하지 않아요.";
+export const metadata: Metadata = {
+  title: { absolute: LEGAL_TITLE },
+  description: LEGAL_DESCRIPTION,
+  openGraph: { type: "website", siteName: "쏠 아스트로 하우스", locale: "ko_KR", url: "/legal", title: LEGAL_TITLE, description: LEGAL_DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: LEGAL_TITLE, description: LEGAL_DESCRIPTION, images: [SHARE_IMAGE.url] },
+};
 
 function P({ children }: { children: React.ReactNode }) {
   return <p className="text-[14px] leading-6 text-navy/85">{children}</p>;

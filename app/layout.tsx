@@ -5,7 +5,7 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import XPixel from "@/components/analytics/XPixel";
 import { Gowun_Batang, Noto_Sans_KR, Noto_Sans_Symbols, Noto_Sans_Symbols_2 } from "next/font/google";
 import "./globals.css";
-import { OG_DESCRIPTION, SEO_DESCRIPTION, SEO_TITLE } from "@/lib/seo";
+import { OG_DESCRIPTION, SEO_DESCRIPTION, SEO_TITLE, SHARE_IMAGE } from "@/lib/seo";
 
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-sans-kr",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     url: "/",
     locale: "ko_KR",
     // 공유 썸네일(owner 2026-10-22 지정 그림, 원본 크기 그대로 jpg — 카카오톡·X가 webp를 잘 못 읽어서)
-    images: [{ url: "/og/share.jpg", width: 1774, height: 887, alt: "밤하늘 별자리 원을 가리키는 양" }],
+    images: [SHARE_IMAGE],
   },
   twitter: { card: "summary_large_image", title: "쏠 아스트로 하우스", description: OG_DESCRIPTION, images: ["/og/share.jpg"] },
 };

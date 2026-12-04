@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AboutShell, { H2 } from "@/components/about/AboutShell";
 import { ASTRO_DB } from "@/lib/report/dbData";
-import { SIGNS_DESCRIPTION, SIGNS_H1, SIGNS_TITLE, SIGNS_URL, SIGN_DATES_NOTE, buildSignPages, signsIndexJsonLd } from "@/lib/about/signs";
+import { SIGNS_DESCRIPTION, SIGNS_H1, SIGNS_META_DESCRIPTION, SIGNS_TITLE, SIGNS_URL, SIGN_DATES_NOTE, buildSignPages, signsIndexJsonLd } from "@/lib/about/signs";
 import { ASTROLOGY_STANCE } from "@/lib/about/content";
 
 // 12별자리 목록(owner 2026-11-15). 글은 해석 DB A1 그대로, 빌드 때 정적 HTML.
@@ -10,9 +10,9 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: { absolute: SIGNS_TITLE },
-  description: SIGNS_DESCRIPTION,
+  description: SIGNS_META_DESCRIPTION,
   alternates: { canonical: SIGNS_URL },
-  openGraph: { type: "website", locale: "ko_KR", url: SIGNS_URL, title: SIGNS_TITLE, description: SIGNS_DESCRIPTION },
+  openGraph: { type: "website", locale: "ko_KR", url: SIGNS_URL, title: SIGNS_TITLE, description: SIGNS_META_DESCRIPTION },
 };
 
 export default function SignsIndexPage() {
